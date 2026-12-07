@@ -3,43 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우리 반 학습실</title>
+<title>Haylynn의 작업실</title>
 <meta name="description" content="함께 배우는 학습 도구를 모아 둔 공간">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --ink: #1f2a33;
+    --muted: #6b7680;
+    --line: #e9ecef;
+    --soft: #f6faf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: #fff;
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 대문 ---------- */
+  .hero { text-align: center; padding: 48px 20px 8px; }
+  .mascot { width: 170px; height: 170px; display: block; margin: 0 auto; }
+  .steam path { animation: rise 3s ease-in-out infinite; }
+  .steam path:nth-child(2) { animation-delay: .5s; }
+  .steam path:nth-child(3) { animation-delay: 1s; }
+  @keyframes rise {
+    0%   { opacity: 0;  transform: translateY(6px); }
+    40%  { opacity: .9; }
+    100% { opacity: 0;  transform: translateY(-8px); }
+  }
+  h1 {
+    margin: 28px 0 0;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; }
+
+  /* ---------- 메뉴 카드 ---------- */
+  .wrap { max-width: 1150px; margin: 0 auto; padding: 48px 24px 24px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+    justify-content: center;
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .card {
+    display: block;
+    padding: 28px 26px 30px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    text-align: center;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(31, 42, 51, .08);
+    border-color: #d9dee2;
+    outline: none;
+  }
+  .icon {
+    width: 60px; height: 60px;
+    display: grid; place-items: center;
+    margin: 0 auto;
+    border-radius: 16px;
+    font-size: 30px;
+    background: #e3f4ef;
+  }
+  .name { margin: 22px 0 0; font-size: 22px; font-weight: 700; }
+  .desc { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
+
+  /* ---------- 안내 ---------- */
+  .note {
+    max-width: 1150px;
+    margin: 28px auto 0;
+    padding: 26px 30px;
+    border-radius: 22px;
+    background: var(--soft);
+  }
+  .note h2 { margin: 0 0 12px; font-size: 18px; }
+  .note ol { margin: 0; padding-left: 20px; color: #48535c; line-height: 1.9; }
+
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px 48px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .steam path { animation: none; opacity: .8; }
+    .card { transition: none; }
+  }
+</style>
 </head>
 <body>
   <header class="hero">
-    <div class="sun" aria-hidden="true"></div>
-    <p class="eyebrow">Welcome</p>
-    <h1>우리 반 학습실</h1>
-    <p class="lead">따뜻한 차 한 잔처럼, 편하게 들러서 배워 가는 곳이에요.<br>필요한 학습 도구를 골라 바로 사용해 보세요.</p>
+    <!-- 커피잔 대문 그림 -->
+    <svg class="mascot" viewBox="0 0 200 200" role="img" aria-label="커피잔">
+      <g class="steam" fill="none" stroke="#c9b8a8" stroke-width="7" stroke-linecap="round">
+        <path d="M70 52 q-10 -14 0 -28"/>
+        <path d="M98 50 q-10 -14 0 -28"/>
+        <path d="M126 52 q-10 -14 0 -28"/>
+      </g>
+      <!-- 받침 -->
+      <ellipse cx="96" cy="180" rx="78" ry="11" fill="#f1e4d6"/>
+      <!-- 손잡이 -->
+      <path d="M150 92 h10 a24 24 0 0 1 0 48 h-12" fill="none" stroke="#8b5a3c" stroke-width="13" stroke-linecap="round"/>
+      <!-- 컵 몸통 -->
+      <path d="M34 72 h124 l-10 82 a22 22 0 0 1 -22 19 h-60 a22 22 0 0 1 -22 -19 z" fill="#a8704a"/>
+      <!-- 컵 입구 / 커피 -->
+      <ellipse cx="96" cy="72" rx="62" ry="12" fill="#8b5a3c"/>
+      <ellipse cx="96" cy="73" rx="52" ry="8" fill="#4a2b1a"/>
+      <!-- 라떼 하트 -->
+      <path d="M96 78 c-6 -4 -10 -7 -10 -10 a4 4 0 0 1 10 -1 a4 4 0 0 1 10 1 c0 3 -4 6 -10 10z" fill="#f3dcc2"/>
+      <!-- 얼굴 -->
+      <circle cx="76" cy="112" r="7" fill="#2b1a10"/>
+      <circle cx="116" cy="112" r="7" fill="#2b1a10"/>
+      <circle cx="78.5" cy="109.5" r="2.2" fill="#fff"/>
+      <circle cx="118.5" cy="109.5" r="2.2" fill="#fff"/>
+      <ellipse cx="64" cy="128" rx="9" ry="5.5" fill="#f2a7a7"/>
+      <ellipse cx="128" cy="128" rx="9" ry="5.5" fill="#f2a7a7"/>
+      <path d="M88 126 q8 8 16 0" fill="none" stroke="#2b1a10" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <h1>Haylynn의 작업실</h1>
+    <p class="sub">Like a warm cup of coffee, drop by and learn at your own pace</p>
   </header>
 
   <main class="wrap">
-    <h2 class="section-title">📂 수업 폴더</h2>
     <div class="grid">
-      <a class="folder" href="영어 수업/">
-        <span class="tab" aria-hidden="true"></span>
-        <span class="icon" aria-hidden="true">📖</span>
-        <span class="name">영어 수업</span>
-        <span class="desc">문장 성분 분석기 등 영어 공부 도구</span>
-        <span class="go">열어 보기 →</span>
+      <a class="card" href="영어 수업/">
+        <div class="icon" aria-hidden="true">📖</div>
+        <h2 class="name">영어 수업</h2>
+        <p class="desc">문장 성분 분석기 등 영어 공부 도구</p>
+      </a>
+      <a class="card" href="수업자료실/">
+        <div class="icon" aria-hidden="true" style="background:#e3f4ef">📚</div>
+        <h2 class="name">수업자료실</h2>
+        <p class="desc">학습지·자료를 내려받아요</p>
+      </a>
+      <a class="card" href="과제제출함/">
+        <div class="icon" aria-hidden="true" style="background:#e6edfb">📤</div>
+        <h2 class="name">과제 제출함</h2>
+        <p class="desc">과제·수행평가 파일을 내요</p>
+      </a>
+      <a class="card" href="업무자료실/">
+        <div class="icon" aria-hidden="true" style="background:#fdf3d9">🗂️</div>
+        <h2 class="name">업무자료실</h2>
+        <p class="desc">발표·연수 자료를 모아 둬요</p>
       </a>
     </div>
 
     <section class="note">
       <h2>이렇게 이용해요</h2>
       <ol>
-        <li>위의 폴더를 눌러 들어가요.</li>
+        <li>위의 카드를 눌러 들어가요.</li>
         <li>사용하고 싶은 도구 카드를 눌러요.</li>
         <li>궁금한 점은 수업 시간에 편하게 물어보세요 🙂</li>
       </ol>
     </section>
   </main>
 
-  <footer>Made with ☕ for my students</footer>
+  <footer>Made with ☕ by Haylynn</footer>
 </body>
 </html>
