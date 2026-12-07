@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과제 제출함 · Haylynn의 작업실</title>
+<script src="../gate.js" data-key="homework"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../room.css">
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../">← 홈으로</a>
+
+    <header class="head">
+      <div class="icon" style="background:#e6edfb" aria-hidden="true">📤</div>
+      <h1>과제 제출함</h1>
+      <p>과제·수행평가 파일을 내요</p>
+    </header>
+
+    <!--
+      과제 추가하는 법
+      깃허브 페이지는 파일을 직접 받을 수 없어서, 제출은 구글 설문지(파일 업로드 문항)나
+      구글 클래스룸·패들렛 링크로 받아요.
+      1) 구글 설문지를 만들고 '파일 업로드' 문항을 넣어요.
+      2) 설문지 '보내기' → 링크를 복사해서 아래 href="#" 자리에 붙여 넣어요.
+      3) 마감된 과제는 badge를 class="badge closed" / 마감 으로 바꾸고, 버튼을 지워요.
+    -->
+
+    <h2 class="section-title">📌 진행 중인 과제</h2>
+    <div class="list">
+      <div class="item">
+        <div class="emoji" aria-hidden="true">✍️</div>
+        <div class="text">
+          <p class="title">(예시) 영어 에세이 수행평가 <span class="badge open">제출 중</span></p>
+          <p class="meta">마감 2026.12.18 (금) 23:59 · 한글/워드/PDF</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="noopener">제출하기</a>
+      </div>
+      <div class="item">
+        <div class="emoji" aria-hidden="true">🎤</div>
+        <div class="text">
+          <p class="title">(예시) 말하기 녹음 과제 <span class="badge open">제출 중</span></p>
+          <p class="meta">마감 2026.12.22 (화) 23:59 · 음성 파일</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="noopener">제출하기</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🗃️ 마감된 과제</h2>
+    <div class="list">
+      <div class="item">
+        <div class="emoji" aria-hidden="true">📘</div>
+        <div class="text">
+          <p class="title">(예시) 독서 감상문 <span class="badge closed">마감</span></p>
+          <p class="meta">마감 2026.11.28 (금)</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="note">
+      <h2>제출할 때 확인해요</h2>
+      <ol>
+        <li>파일 이름은 <b>학번_이름_과제명</b>으로 해요. 예: 10101_김하늘_에세이</li>
+        <li><b>제출하기</b>를 누르면 제출 양식이 새 창으로 열려요.</li>
+        <li>마감 시간이 지나면 제출이 닫혀요. 미리미리 내요 🙂</li>
+      </ol>
+    </section>
+  </main>
+  <footer>Made with ☕ by Haylynn</footer>
+</body>
+</html>
