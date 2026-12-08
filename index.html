@@ -7,16 +7,25 @@
 <meta name="description" content="함께 배우는 학습 도구를 모아 둔 공간">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
+  /* 초록 + 밤나무색 팔레트 */
   :root {
-    --ink: #1f2a33;
-    --muted: #6b7680;
-    --line: #e9ecef;
-    --soft: #f6faf8;
+    --bg: #eef3ea;          /* 연한 세이지 */
+    --bg-deep: #dfe9d8;
+    --surface: #fbfaf5;     /* 크림 */
+    --line: #d6e0cf;
+    --ink: #2e3a2f;
+    --muted: #66735f;
+    --green: #4f6f52;       /* 숲 초록 */
+    --green-deep: #3a5a40;
+    --chestnut: #8a4b2f;    /* 밤나무색 */
+    --chestnut-deep: #6e3a23;
+    --chestnut-soft: #f2e3d8;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    background: #fff;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
     color: var(--ink);
     font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -38,8 +47,9 @@
     font-size: clamp(32px, 5vw, 48px);
     font-weight: 800;
     letter-spacing: -0.02em;
+    color: var(--green-deep);
   }
-  .sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; }
+  .sub { margin: 14px 0 0; color: var(--chestnut); font-size: 17px; font-weight: 500; }
 
   /* ---------- 메뉴 카드 ---------- */
   .wrap { max-width: 1150px; margin: 0 auto; padding: 48px 24px 24px; }
@@ -55,8 +65,9 @@
     display: block;
     padding: 28px 26px 30px;
     border: 1px solid var(--line);
+    border-top: 4px solid var(--green);
     border-radius: 22px;
-    background: #fff;
+    background: var(--surface);
     color: inherit;
     text-decoration: none;
     text-align: center;
@@ -64,8 +75,8 @@
   }
   .card:hover, .card:focus-visible {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(31, 42, 51, .08);
-    border-color: #d9dee2;
+    box-shadow: 0 14px 30px rgba(58, 90, 64, .14);
+    border-top-color: var(--chestnut);
     outline: none;
   }
   .icon {
@@ -74,21 +85,23 @@
     margin: 0 auto;
     border-radius: 16px;
     font-size: 30px;
-    background: #e3f4ef;
   }
-  .name { margin: 22px 0 0; font-size: 22px; font-weight: 700; }
+  .icon.g1 { background: #dcead7; }
+  .icon.c1 { background: var(--chestnut-soft); }
+  .name { margin: 22px 0 0; font-size: 22px; font-weight: 700; color: var(--green-deep); }
   .desc { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
 
   /* ---------- 안내 ---------- */
   .note {
-    max-width: 1150px;
+    max-width: 760px;
     margin: 28px auto 0;
     padding: 26px 30px;
     border-radius: 22px;
-    background: var(--soft);
+    background: var(--green);
+    color: #f3f6ef;
   }
-  .note h2 { margin: 0 0 12px; font-size: 18px; }
-  .note ol { margin: 0; padding-left: 20px; color: #48535c; line-height: 1.9; }
+  .note h2 { margin: 0 0 12px; font-size: 18px; color: #fff; }
+  .note ol { margin: 0; padding-left: 20px; line-height: 1.9; }
 
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px 48px; }
 
@@ -102,30 +115,33 @@
   <header class="hero">
     <!-- 커피잔 대문 그림 -->
     <svg class="mascot" viewBox="0 0 200 200" role="img" aria-label="커피잔">
-      <g class="steam" fill="none" stroke="#c9b8a8" stroke-width="7" stroke-linecap="round">
+      <g class="steam" fill="none" stroke="#9db39a" stroke-width="7" stroke-linecap="round">
         <path d="M70 52 q-10 -14 0 -28"/>
         <path d="M98 50 q-10 -14 0 -28"/>
         <path d="M126 52 q-10 -14 0 -28"/>
       </g>
       <!-- 받침 -->
-      <ellipse cx="96" cy="180" rx="78" ry="11" fill="#f1e4d6"/>
+      <ellipse cx="96" cy="180" rx="78" ry="11" fill="#c5d6bf"/>
       <!-- 손잡이 -->
-      <path d="M150 92 h10 a24 24 0 0 1 0 48 h-12" fill="none" stroke="#8b5a3c" stroke-width="13" stroke-linecap="round"/>
+      <path d="M150 92 h10 a24 24 0 0 1 0 48 h-12" fill="none" stroke="#6e3a23" stroke-width="13" stroke-linecap="round"/>
       <!-- 컵 몸통 -->
-      <path d="M34 72 h124 l-10 82 a22 22 0 0 1 -22 19 h-60 a22 22 0 0 1 -22 -19 z" fill="#a8704a"/>
+      <path d="M34 72 h124 l-10 82 a22 22 0 0 1 -22 19 h-60 a22 22 0 0 1 -22 -19 z" fill="#8a4b2f"/>
       <!-- 컵 입구 / 커피 -->
-      <ellipse cx="96" cy="72" rx="62" ry="12" fill="#8b5a3c"/>
-      <ellipse cx="96" cy="73" rx="52" ry="8" fill="#4a2b1a"/>
+      <ellipse cx="96" cy="72" rx="62" ry="12" fill="#6e3a23"/>
+      <ellipse cx="96" cy="73" rx="52" ry="8" fill="#3d2216"/>
       <!-- 라떼 하트 -->
-      <path d="M96 78 c-6 -4 -10 -7 -10 -10 a4 4 0 0 1 10 -1 a4 4 0 0 1 10 1 c0 3 -4 6 -10 10z" fill="#f3dcc2"/>
+      <path d="M96 78 c-6 -4 -10 -7 -10 -10 a4 4 0 0 1 10 -1 a4 4 0 0 1 10 1 c0 3 -4 6 -10 10z" fill="#f2e3d8"/>
       <!-- 얼굴 -->
       <circle cx="76" cy="112" r="7" fill="#2b1a10"/>
       <circle cx="116" cy="112" r="7" fill="#2b1a10"/>
       <circle cx="78.5" cy="109.5" r="2.2" fill="#fff"/>
       <circle cx="118.5" cy="109.5" r="2.2" fill="#fff"/>
-      <ellipse cx="64" cy="128" rx="9" ry="5.5" fill="#f2a7a7"/>
-      <ellipse cx="128" cy="128" rx="9" ry="5.5" fill="#f2a7a7"/>
+      <ellipse cx="64" cy="128" rx="9" ry="5.5" fill="#e99a8a"/>
+      <ellipse cx="128" cy="128" rx="9" ry="5.5" fill="#e99a8a"/>
       <path d="M88 126 q8 8 16 0" fill="none" stroke="#2b1a10" stroke-width="4" stroke-linecap="round"/>
+      <!-- 작은 잎사귀 -->
+      <path d="M150 168 q14 -22 34 -18 q-6 22 -34 18z" fill="#4f6f52"/>
+      <path d="M152 166 q12 -8 26 -14" fill="none" stroke="#dcead7" stroke-width="2" stroke-linecap="round"/>
     </svg>
 
     <h1>Haylynn의 작업실</h1>
@@ -135,22 +151,22 @@
   <main class="wrap">
     <div class="grid">
       <a class="card" href="영어 수업/">
-        <div class="icon" aria-hidden="true">📖</div>
+        <div class="icon g1" aria-hidden="true">📖</div>
         <h2 class="name">영어 수업</h2>
         <p class="desc">문장 성분 분석기 등 영어 공부 도구</p>
       </a>
       <a class="card" href="수업자료실/">
-        <div class="icon" aria-hidden="true" style="background:#e3f4ef">📚</div>
+        <div class="icon c1" aria-hidden="true">📚</div>
         <h2 class="name">수업자료실</h2>
         <p class="desc">학습지·자료를 내려받아요</p>
       </a>
       <a class="card" href="과제제출함/">
-        <div class="icon" aria-hidden="true" style="background:#e6edfb">📤</div>
+        <div class="icon c1" aria-hidden="true">📤</div>
         <h2 class="name">과제 제출함</h2>
         <p class="desc">과제·수행평가 파일을 내요</p>
       </a>
       <a class="card" href="업무자료실/">
-        <div class="icon" aria-hidden="true" style="background:#fdf3d9">🗂️</div>
+        <div class="icon g1" aria-hidden="true">🗂️</div>
         <h2 class="name">업무자료실</h2>
         <p class="desc">발표·연수 자료를 모아 둬요</p>
       </a>

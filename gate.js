@@ -33,24 +33,26 @@
   var css = document.createElement("style");
   css.textContent =
     "html.gate-locked body > :not(#gate){display:none !important}" +
-    "#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;" +
-      "font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1f2a33}" +
-    "#gate .box{width:100%;max-width:430px;text-align:center}" +
+    "#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;" +
+      "background:linear-gradient(180deg,#eef3ea 0%,#dfe9d8 100%);" +
+      "font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#2e3a2f}" +
+    "#gate .box{width:100%;max-width:460px;text-align:center;background:#fbfaf5;border:1px solid #d6e0cf;" +
+      "border-top:4px solid #4f6f52;border-radius:24px;padding:40px 32px 30px;box-shadow:0 16px 36px rgba(58,90,64,.12)}" +
     "#gate .lock{width:64px;height:72px;margin:0 auto}" +
-    "#gate h1{margin:26px 0 0;font-size:24px;font-weight:800;letter-spacing:-0.01em}" +
-    "#gate .where{margin:8px 0 0;color:#8b5a3c;font-size:15px;font-weight:600}" +
-    "#gate .hint{margin:10px 0 0;color:#6b7680;font-size:15px}" +
-    "#gate input{display:block;width:100%;margin:30px 0 0;padding:20px;font:inherit;font-size:20px;text-align:center;" +
-      "border:2px solid #d9c3b1;border-radius:16px;outline:none;color:#1f2a33;background:#fff}" +
-    "#gate input:focus{border-color:#a8704a;box-shadow:0 0 0 4px rgba(168,112,74,.12)}" +
-    "#gate input.wrong{border-color:#e06c6c;animation:gshake .35s}" +
-    "#gate button{display:block;width:100%;margin:16px 0 0;padding:17px;font:inherit;font-size:17px;font-weight:700;" +
-      "color:#fff;background:#a8704a;border:0;border-radius:16px;cursor:pointer}" +
-    "#gate button:hover{background:#8b5a3c}" +
-    "#gate .msg{min-height:22px;margin:12px 0 0;color:#d05555;font-size:14.5px}" +
-    "#gate .home{display:inline-block;margin:34px 0 0;color:#6b7680;font-weight:700;text-decoration:none;font-size:16px}" +
-    "#gate .home:hover{color:#1f2a33}" +
-    "#gate .maker{margin:28px 0 0;padding:16px;border-radius:14px;background:#f6faf8;font-size:13.5px;color:#48535c;text-align:left;word-break:break-all}" +
+    "#gate h1{margin:24px 0 0;font-size:24px;font-weight:800;letter-spacing:-0.01em;color:#3a5a40}" +
+    "#gate .where{margin:8px 0 0;color:#8a4b2f;font-size:15px;font-weight:600}" +
+    "#gate .hint{margin:10px 0 0;color:#66735f;font-size:15px}" +
+    "#gate input{display:block;width:100%;margin:28px 0 0;padding:18px;font:inherit;font-size:20px;text-align:center;" +
+      "border:2px solid #c5d6bf;border-radius:16px;outline:none;color:#2e3a2f;background:#fff}" +
+    "#gate input:focus{border-color:#4f6f52;box-shadow:0 0 0 4px rgba(79,111,82,.15)}" +
+    "#gate input.wrong{border-color:#c0583f;animation:gshake .35s}" +
+    "#gate button{display:block;width:100%;margin:14px 0 0;padding:17px;font:inherit;font-size:17px;font-weight:700;" +
+      "color:#fff;background:#8a4b2f;border:0;border-radius:16px;cursor:pointer}" +
+    "#gate button:hover{background:#6e3a23}" +
+    "#gate .msg{min-height:22px;margin:12px 0 0;color:#b4462f;font-size:14.5px}" +
+    "#gate .home{display:inline-block;margin:22px 0 0;color:#3a5a40;font-weight:700;text-decoration:none;font-size:16px}" +
+    "#gate .home:hover{color:#8a4b2f}" +
+    "#gate .maker{margin:28px 0 0;padding:16px;border-radius:14px;background:#eef3ea;font-size:13.5px;color:#46523f;text-align:left;word-break:break-all}" +
     "#gate .maker input{margin:8px 0 0;padding:10px;font-size:15px;border-width:1px}" +
     "@keyframes gshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}";
   document.head.appendChild(css);
@@ -70,10 +72,10 @@
     wrap.innerHTML =
       '<form class="box" autocomplete="off">' +
         '<svg class="lock" viewBox="0 0 64 72" aria-hidden="true">' +
-          '<path d="M18 32 V22 a14 14 0 0 1 28 0 V32" fill="none" stroke="#a8704a" stroke-width="6" stroke-linecap="round"/>' +
-          '<rect x="6" y="30" width="52" height="38" rx="9" fill="#f3e6da"/>' +
-          '<circle cx="32" cy="46" r="5.5" fill="#a8704a"/>' +
-          '<rect x="29.5" y="48" width="5" height="10" rx="2.5" fill="#a8704a"/>' +
+          '<path d="M18 32 V22 a14 14 0 0 1 28 0 V32" fill="none" stroke="#4f6f52" stroke-width="6" stroke-linecap="round"/>' +
+          '<rect x="6" y="30" width="52" height="38" rx="9" fill="#dcead7"/>' +
+          '<circle cx="32" cy="46" r="5.5" fill="#8a4b2f"/>' +
+          '<rect x="29.5" y="48" width="5" height="10" rx="2.5" fill="#8a4b2f"/>' +
         '</svg>' +
         '<h1>비밀번호를 입력하세요</h1>' +
         '<p class="where"></p>' +
