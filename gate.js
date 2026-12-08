@@ -13,10 +13,10 @@
 */
 (function () {
   var GATES = {
-    english:  { title: "영어 수업",   hint: "lasthost", hash: "24d32e4102b3501f3fe18b9d51960f7bfab4a9952dd78b28e4402615881e8f52" },
+    english:  { title: "영어 수업",   hint: "lasthost", hash: "2e0f1b3f696da1f6d478aa1f5c8c6fa2ed80d973c83438c239d7360242c3d1a9" },
     class:    { title: "수업자료실",  hint: "최고숫자", hash: "db5751c26c907985f945c4230a37cee60836a26c57dde2fdbddca94802f5868d" },
     homework: { title: "과제 제출함", hint: "최고숫자", hash: "db5751c26c907985f945c4230a37cee60836a26c57dde2fdbddca94802f5868d" },
-    work:     { title: "업무자료실",  hint: "lasthost", hash: "24d32e4102b3501f3fe18b9d51960f7bfab4a9952dd78b28e4402615881e8f52" }
+    work:     { title: "업무자료실",  hint: "lasthost", hash: "2e0f1b3f696da1f6d478aa1f5c8c6fa2ed80d973c83438c239d7360242c3d1a9" }
   };
 
   var me = document.currentScript;
