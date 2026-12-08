@@ -66,6 +66,27 @@
     });
   }
 
+  // 한글 자판 상태로 영어 비밀번호를 쳤을 때(예: dnwndls → 우주인) 영어 키로 되돌려요.
+  var CHO = "r R s e E f a q Q t T d w W c z x v g".split(" ");
+  var JUNG = "k o i O j p u P h hk ho hl y n nj np nl b m ml l".split(" ");
+  var JONG = ",r,R,rt,s,sw,sg,e,f,fr,fa,fq,ft,fx,fv,fg,a,q,qt,t,T,d,w,c,z,x,v,g".split(",");
+  var JAMO = "r R rt s sw sg e E f fr fa fq ft fx fv fg a q Q qt t T d w W c z x v g k o i O j p u P h hk ho hl y n nj np nl b m ml l".split(" ");
+  function toKeys(text) {
+    var out = "";
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) {
+        var s = c - 0xAC00;
+        out += CHO[Math.floor(s / 588)] + JUNG[Math.floor((s % 588) / 28)] + JONG[s % 28];
+      } else if (c >= 0x3131 && c <= 0x3163) {
+        out += JAMO[c - 0x3131];
+      } else {
+        out += text.charAt(i);
+      }
+    }
+    return out;
+  }
+
   function build() {
     var wrap = document.createElement("div");
     wrap.id = "gate";
@@ -100,7 +121,9 @@
         msg.textContent = "이 브라우저에서는 열 수 없어요. 다른 브라우저로 열어 보세요.";
         return;
       }
-      sha256(input.value.trim()).then(function (h) {
+      var typed = input.value.trim();
+      Promise.all([sha256(typed), sha256(toKeys(typed))]).then(function (hs) {
+        var h = hs[0] === gate.hash ? hs[0] : hs[1];
         if (h === gate.hash) {
           try { sessionStorage.setItem(STORE, h); } catch (e) {}
           root.classList.remove("gate-locked");
